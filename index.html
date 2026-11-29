@@ -22,7 +22,7 @@ a{color:inherit}
   url("https://images.unsplash.com/photo-1562259934-6e09f6a89a98?fm=jpg&q=70&w=2200&auto=format&fit=crop") center/cover}
 .top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
 .mark{display:flex;align-items:center;gap:12px;font:800 22px/1 Bitter,Georgia,serif;text-decoration:none}
-.mark svg{flex:none}
+.mark{font-size:26px;letter-spacing:-.3px}.mark span{color:var(--brass)}
 .top a.mail{font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
 .hero-body{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:24px 0 72px}
 h1{font:800 clamp(40px,6vw,76px)/1.02 Bitter,Georgia,serif;margin:0 0 22px;letter-spacing:-1px}
@@ -86,8 +86,7 @@ footer p{margin:0 0 6px}
 <header class="hero">
   <div class="wrap top">
     <a class="mark" href="/" aria-label="Firstheron home">
-      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#C9A24A"/><path d="M12 31c4-1 6-5 6-9v-6.5c0-3 2-5.2 5-5.2 2 0 3.2 1 4 2.2l4.5 1.2-4.6 1.1c-.2 3-2.3 5.2-5.1 6-.9 4.6-3.6 8.6-9.8 10.2z" fill="#23201B"/><circle cx="23.6" cy="13.6" r="1.1" fill="#C9A24A"/></svg>
-      Firstheron
+      First<span>heron</span>
     </a>
     <a class="mail" href="mailto:hello@firstheron.com">hello@firstheron.com</a>
   </div>
