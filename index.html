@@ -20,11 +20,16 @@ a{color:inherit}
 .hero{position:relative;min-height:92vh;color:#fff;display:flex;flex-direction:column;
   background:linear-gradient(90deg,rgba(20,18,15,.92) 0%,rgba(20,18,15,.78) 45%,rgba(20,18,15,.25) 100%),
   url("https://images.unsplash.com/photo-1562259934-6e09f6a89a98?fm=jpg&q=70&w=2200&auto=format&fit=crop") center/cover}
-.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
-.mark{display:flex;align-items:center;gap:12px;font:800 22px/1 Bitter,Georgia,serif;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
+.mark{font:800 22px/1 Bitter,Georgia,serif;text-decoration:none}
 .mark{font-size:26px;letter-spacing:-.3px}.mark span{color:var(--brass)}
+.top{gap:20px;flex-wrap:wrap}
+.nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15.5px}
+.nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav a:hover{border-bottom-color:var(--brass)}
+.more{font-weight:600;color:var(--green)}
 .top a.mail{font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
-.hero-body{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:24px 0 72px}
+.hero-body{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:24px;padding-bottom:72px}
 h1{font:800 clamp(40px,6vw,76px)/1.02 Bitter,Georgia,serif;margin:0 0 22px;letter-spacing:-1px}
 .hero p.lead{font-size:20px;max-width:480px;color:rgba(255,255,255,.86);margin:0 0 30px}
 .btn{display:inline-block;background:var(--brass);color:var(--pint);font-weight:600;text-decoration:none;padding:15px 26px;border-radius:6px}
@@ -52,6 +57,7 @@ h1{font:800 clamp(40px,6vw,76px)/1.02 Bitter,Georgia,serif;margin:0 0 22px;lette
 .row.flip .photo{order:2}
 .photo{border-radius:10px;aspect-ratio:4/3;background-size:cover;background-position:center}
 .row h3{font:800 32px/1.15 Bitter,Georgia,serif;margin:0 0 10px}
+.row h3 a{text-decoration:none}
 .for{font-weight:600;color:var(--green);margin:0 0 18px}
 .row ul{margin:0 0 26px;padding:0;list-style:none}
 .row li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--mist)}
@@ -78,6 +84,12 @@ footer p{margin:0 0 6px}
   .sheet{justify-self:start;transform:none}
   .row.flip .photo{order:0}
   .btn.ghost{margin:12px 0 0}
+  .top a.mail{display:none}
+}
+@media(max-width:480px){
+  .wrap{padding:0 18px}
+  .nav{gap:16px;font-size:15px}
+  .sheet{padding:26px 22px 20px}
 }
 </style>
 </head>
@@ -88,6 +100,12 @@ footer p{margin:0 0 6px}
     <a class="mark" href="/" aria-label="Firstheron home">
       First<span>heron</span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/quiz/">Quiz</a>
+      <a href="/register/">Register kit</a>
+      <a href="/care/">Care homes</a>
+      <a href="/shop/">Shop</a>
+    </nav>
     <a class="mail" href="mailto:hello@firstheron.com">hello@firstheron.com</a>
   </div>
   <div class="wrap hero-body">
@@ -122,7 +140,7 @@ footer p{margin:0 0 6px}
     <div class="row">
       <div class="photo" role="img" aria-label="A traditional Irish pub with red light and posters on the walls" style="background-image:url('https://images.unsplash.com/photo-1562259934-6e09f6a89a98?fm=jpg&q=70&w=1400&auto=format&fit=crop')"></div>
       <div>
-        <h3>The weekly quiz</h3>
+        <h3><a href="/quiz/">The weekly quiz</a></h3>
         <p class="for">For pubs, GAA and sports clubs, and fundraiser nights</p>
         <ul>
           <li>6 rounds, including a picture round and this week's news</li>
@@ -130,13 +148,14 @@ footer p{margin:0 0 6px}
           <li>Irish and UK editions, every answer double-checked</li>
         </ul>
         <div class="cost"><b>€29</b><span>a month. Stop whenever you like.</span></div>
+        <p><a class="more" href="/quiz/">See the quiz pack and a sample round</a></p>
       </div>
     </div>
 
     <div class="row flip">
       <div class="photo" role="img" aria-label="A white Irish cottage behind a stone wall in Donegal" style="background-image:url('https://images.unsplash.com/photo-1730812393789-a7d15960029d?fm=jpg&q=70&w=1400&auto=format&fit=crop')"></div>
       <div>
-        <h3>The register kit</h3>
+        <h3><a href="/register/">The register kit</a></h3>
         <p class="for">For Irish holiday-let owners and the agencies that manage them</p>
         <ul>
           <li>A tracker for every unit on the new Fáilte Ireland short-term letting register</li>
@@ -144,13 +163,14 @@ footer p{margin:0 0 6px}
           <li>A renewal sheet so next year takes ten minutes</li>
         </ul>
         <div class="cost"><b>€29</b><span>once, for up to 50 units.</span></div>
+        <p><a class="more" href="/register/">See the register kit</a></p>
       </div>
     </div>
 
     <div class="row">
       <div class="photo" role="img" aria-label="Two older men laughing over a game of chess" style="background-image:url('https://images.unsplash.com/photo-1758691031257-09efdf77f392?fm=jpg&q=70&w=1400&auto=format&fit=crop')"></div>
       <div>
-        <h3>The Tuesday session</h3>
+        <h3><a href="/care/">The Tuesday session</a></h3>
         <p class="for">For activity coordinators in care homes</p>
         <ul>
           <li>A new large-print session every week</li>
@@ -158,6 +178,7 @@ footer p{margin:0 0 6px}
           <li>A quiz, a word search and conversation cards, answers included</li>
         </ul>
         <div class="cost"><b>€15</b><span>a month, per home.</span></div>
+        <p><a class="more" href="/care/">See the Tuesday session</a></p>
       </div>
     </div>
   </div>
