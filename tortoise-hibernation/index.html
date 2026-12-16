@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tortoise hibernation weight loss calculator: free | Firstheron</title>
+<meta name="description" content="Free tortoise hibernation weight calculator. Enter the weight going in and today's weight: see grams lost, percent lost and the monthly rate. Compare with the limit your own vet gave you. Plus a free weekly log.">
+<link rel="canonical" href="https://firstheron.com/tortoise-hibernation/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:10px}
+.calc label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.calc input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #C9CFCA;border-radius:8px;background:#fff}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.out div{background:#F4F6F4;border-radius:10px;padding:12px 14px}
+.out b{display:block;font-family:Bitter,serif;font-size:26px;color:var(--pint)}
+.out span{font-size:14px;color:var(--soft)}
+.flag{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600;display:none}
+.flag.ok{display:block;background:#DFF1E5}
+.flag.over{display:block;background:#FBE4DC}
+.rota{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.rota th{background:var(--pint);color:#fff;font-weight:600;padding:8px 4px;text-align:center}
+.rota td{border:1px solid #C9CFCA;text-align:center;padding:12px 2px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="band" style="background-image:linear-gradient(120deg,#14120F 0%,#1F7A78 100%)">
+  <div class="wrap top">
+    <a class="mark" href="/" aria-label="Firstheron home">First<span>heron</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/quiz/">Quiz</a>
+      <a href="/register/">Register kit</a>
+      <a href="/care/">Care homes</a>
+      <a href="/shop/">Shop</a>
+    </nav>
+  </div>
+  <div class="wrap band-body">
+    <p class="kicker">Tortoise keepers</p>
+    <h1>Hibernation weight check: the sum done for you.</h1>
+    <p class="lead">Type the weight your tortoise went in at and today's weight. You get grams lost, percent lost and the monthly rate, to hold up against the limit your own vet gave you.</p>
+    <a class="btn" href="#calc">Open the calculator</a>
+  </div>
+</header>
+<main>
+  <section class="wrap" id="calc">
+    <div class="narrow">
+      <h2>Weight calculator</h2>
+      <p class="muted">Weigh on the same kitchen scales each time, in grams. Nothing you type leaves this page.</p>
+    </div>
+    <div class="sheet">
+      <div class="calc">
+        <div><label for="w0">Weight going in (g)</label><input id="w0" type="number" inputmode="decimal" min="1" placeholder="e.g. 850"></div>
+        <div><label for="w1">Weight today (g)</label><input id="w1" type="number" inputmode="decimal" min="1" placeholder="e.g. 838"></div>
+        <div><label for="d0">Date it went in</label><input id="d0" type="date"></div>
+        <div><label for="d1">Today's date</label><input id="d1" type="date"></div>
+        <div><label for="lim">Your vet's limit, % per month (optional)</label><input id="lim" type="number" inputmode="decimal" min="0" step="0.1" placeholder="ask your vet"></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div><b id="g">-</b><span>grams lost</span></div>
+        <div><b id="p">-</b><span>percent lost so far</span></div>
+        <div><b id="days">-</b><span>days in hibernation</span></div>
+        <div><b id="m">-</b><span>percent lost per month (30 days)</span></div>
+      </div>
+      <div class="flag" id="flag"></div>
+      <p class="sub" style="margin-top:14px">A calculator only, not veterinary advice. Limits differ by species, size and health: ask a reptile vet what applies to your tortoise, and call them whenever you are worried.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>Free weekly log</h2>
+      <p class="muted">Print this page and keep it by the fridge or box. One row a week.</p>
+    </div>
+    <div class="sheet scroll">
+      <h3>Hibernation weight log</h3>
+      <p class="sub">Tortoise ____________ &nbsp; Weight going in ________ g &nbsp; Vet's limit ________</p>
+      <table class="rota">
+        <tr><th>Week</th><th>Date</th><th>Weight (g)</th><th>Change (g)</th><th>% lost so far</th><th>Box or fridge °C</th><th>Notes</th></tr>
+        <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>The whole winter in one book</h2>
+      <p class="muted">The full Tortoise Hibernation Log has weekly weights with the percent change laid out, temperature checks, the wake-up checklist and space for your vet's own limits.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Weekly weights</h3><p>A row for every week from going in to waking up, with the change worked out as you go.</p></div>
+      <div class="card"><h3>Temperature record</h3><p>Fridge or box temperature next to each weight, so you spot a warm spell early.</p></div>
+      <div class="card"><h3>Wake-up record</h3><p>A wake-up checklist and record to take to your vet.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn dark" href="https://www.etsy.com/listing/4636882121" rel="noopener">Get the 13-page log on Etsy, €6</a></p>
+  </section>
+  <section class="wrap"><div class="narrow">
+    <h2>Questions</h2>
+    <details><summary>How is the percent worked out?</summary><p>Grams lost divided by the weight going in, times 100. The monthly rate spreads that over the days so far and scales it to 30 days.</p></details>
+    <details><summary>Why is there no limit filled in?</summary><p>Because the right limit depends on your tortoise. Your vet sets it; this page only does the sum.</p></details>
+    <details><summary>Can I use it for free?</summary><p>Yes. Please don't resell the log.</p></details>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Firstheron is a brand of Nysa Ventures Sàrl, Chemin des Courbes 42, 1247 Anières, Switzerland. Company number CHE-326.785.344.</p>
+    <p>Made with AI help and checked by us. A record and calculator only, not veterinary advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var t=new Date();$('d1').value=t.toISOString().slice(0,10);
+  function fmt(x,d){return x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function run(){
+    var w0=parseFloat($('w0').value),w1=parseFloat($('w1').value),lim=parseFloat($('lim').value);
+    var f=$('flag');f.className='flag';f.textContent='';
+    ['g','p','days','m'].forEach(function(k){$(k).textContent='-'});
+    if(!(w0>0)||!(w1>0))return;
+    var lost=w0-w1,pct=lost/w0*100;
+    $('g').textContent=fmt(lost,0);$('p').textContent=fmt(pct,1)+'%';
+    var a=$('d0').value,b=$('d1').value;
+    if(a&&b){
+      var days=Math.round((new Date(b)-new Date(a))/864e5);
+      if(days>0){
+        $('days').textContent=days;
+        var mon=pct/days*30;$('m').textContent=fmt(mon,2)+'%';
+        if(lim>=0&&$('lim').value!==''){
+          if(mon>lim){f.className='flag over';f.textContent='Above the limit you entered ('+fmt(lim,1)+'% a month). Call your vet.'}
+          else{f.className='flag ok';f.textContent='Within the limit you entered ('+fmt(lim,1)+'% a month).'}
+        }
+      }
+    }
+  }
+  ['w0','w1','d0','d1','lim'].forEach(function(k){$(k).addEventListener('input',run)});
+})();
+</script>
+</body>
+</html>
