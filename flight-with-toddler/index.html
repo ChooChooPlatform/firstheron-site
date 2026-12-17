@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long flight with a toddler: free hour-by-hour plan | Firstheron</title>
+<meta name="description" content="Free long-haul flight plan for a 3 to 5 year old. Enter the flight length and take-off time: get an hour-by-hour plan of activities, snacks, stretches and quiet time to print, plus a free colour-an-hour flight clock.">
+<link rel="canonical" href="https://firstheron.com/flight-with-toddler/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:10px}
+.calc label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.calc input,.calc select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #C9CFCA;border-radius:8px;background:#fff}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;font-size:15px}
+.chk input{width:22px;height:22px}
+.plan{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.plan th{background:var(--pint);color:#fff;font-weight:600;padding:8px 6px;text-align:left}
+.plan td{border:1px solid #C9CFCA;padding:9px 8px;vertical-align:top}
+.plan td:first-child{white-space:nowrap;font-weight:600;width:1%}
+.plan td.tick{width:34px}
+.plan tr.quiet td{background:#EEF1F7}
+.scroll{overflow-x:auto}
+.clouds{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;margin-top:10px}
+.cloud{border:2px dashed var(--green);border-radius:46px;height:64px;display:flex;align-items:center;justify-content:center;font:700 22px Bitter,serif;color:var(--green)}
+#summary{font-weight:600;margin:14px 0 0}
+@media print{header,nav,.noprint,footer,details{display:none!important}.sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="band" style="background-image:linear-gradient(120deg,#14120F 0%,#1F4FA0 100%)">
+  <div class="wrap top">
+    <a class="mark" href="/" aria-label="Firstheron home">First<span>heron</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/quiz/">Quiz</a>
+      <a href="/register/">Register kit</a>
+      <a href="/care/">Care homes</a>
+      <a href="/shop/">Shop</a>
+    </nav>
+  </div>
+  <div class="wrap band-body">
+    <p class="kicker">Flying with a 3 to 5 year old</p>
+    <h1>A long flight, planned hour by hour.</h1>
+    <p class="lead">Type the flight length and take-off time. You get a printable plan that changes activity every half hour or so, with snacks, stretches and quiet time in the right places.</p>
+    <a class="btn" href="#calc">Make my plan</a>
+  </div>
+</header>
+<main>
+  <section class="wrap" id="calc">
+    <div class="narrow noprint">
+      <h2>Flight plan maker</h2>
+      <p class="muted">Times are shown on the clock you set off by. Nothing you type leaves this page.</p>
+    </div>
+    <div class="sheet">
+      <div class="calc noprint">
+        <div><label for="hrs">Flight length, hours</label><input id="hrs" type="number" inputmode="numeric" min="1" max="20" value="8"></div>
+        <div><label for="mins">and minutes</label><select id="mins"><option>0</option><option>15</option><option selected>30</option><option>45</option></select></div>
+        <div><label for="dep">Take-off time</label><input id="dep" type="time" value="10:00"></div>
+        <div><label for="age">Child's age</label><select id="age"><option value="3">3</option><option value="4" selected>4 to 5</option></select></div>
+        <div><label for="nap">Usual nap or sleep starts (optional)</label><input id="nap" type="time"></div>
+        <div><label for="napl">Nap length</label><select id="napl"><option value="60">1 hour</option><option value="90" selected>1 hour 30</option><option value="120">2 hours</option><option value="600">Night sleep</option></select></div>
+      </div>
+      <label class="chk noprint"><input id="scr" type="checkbox" checked> We use a tablet or the seat screen</label>
+      <h3 style="margin-top:22px">My big flight plan</h3>
+      <p id="summary" class="sub"></p>
+      <div class="scroll">
+        <table class="plan" id="plan"><thead><tr><th>Time</th><th>What we do</th><th>Done</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p class="sub" style="margin-top:14px">An activity plan only. Follow the crew and the seatbelt sign, and your own doctor's advice on anything to do with health.</p>
+      <p class="noprint" style="margin-top:12px"><a class="btn dark" href="#" onclick="window.print();return false">Print this plan</a></p>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>Free flight clock</h2>
+      <p class="muted">One cloud for every hour in the air. Your child colours a cloud each hour, so "are we nearly there?" has an answer they can see.</p>
+    </div>
+    <div class="sheet">
+      <h3>My flight clock</h3>
+      <p class="sub">Colour one cloud every hour. When they are all coloured, we land!</p>
+      <div class="clouds" id="clouds"></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>The whole flight in one pack</h2>
+      <p class="muted">My Big Flight is a 24-page printable for ages 3 to 5: a story about the big day to read before you go, the full flight clock, things to spot on the plane, airport bingo, mazes, dot-to-dot, counting and an "I flew!" certificate. Pages are marked 3+ and 4-5.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Read it before you go</h3><p>An 8-page first-flight story to colour, so the airport and the plane feel familiar.</p></div>
+      <div class="card"><h3>Something new every hour</h3><p>Bingo, mazes, spotting and drawing pages to hand out one at a time from the plan above.</p></div>
+      <div class="card"><h3>Pen and paper only</h3><p>Print at home, fold into the bag, no batteries.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn dark" href="https://www.etsy.com/listing/4636828529" rel="noopener">Get the 24-page pack on Etsy, €7</a></p>
+  </section>
+  <section class="wrap"><div class="narrow">
+    <h2>Questions</h2>
+    <details><summary>How is the plan made?</summary><p>The flight is split into blocks of about 30 minutes for a 3 year old and 40 minutes for a 4 or 5 year old. Blocks rotate between something new from the bag, a snack and drink, a stretch, a story or quiet book, drawing and (if you use them) a show. Take-off and landing get their own calm blocks. If you enter a nap time, those blocks turn into quiet time.</p></details>
+    <details><summary>The nap time is at home. What about time zones?</summary><p>Enter the time your child would normally sleep on the clock you set off by. Their body keeps that clock for the flight, whatever the destination says.</p></details>
+    <details><summary>Can I use it for free?</summary><p>Yes. Print as many plans as you like. Please don't resell the pages.</p></details>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Firstheron is a brand of Nysa Ventures Sàrl, Chemin des Courbes 42, 1247 Anières, Switzerland. Company number CHE-326.785.344.</p>
+    <p>Made with AI help and checked by us. An activity plan only, not travel, health or safety advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var CYCLE=[
+    ['new','Open something new from the bag: one activity page or small toy'],
+    ['snack','Snack and drink'],
+    ['story','Story or quiet book together'],
+    ['move','Stretch: walk the aisle or wriggle in the seat (when the seatbelt sign is off)'],
+    ['draw','Drawing: draw what you can see out of the window'],
+    ['show','A show or film'],
+    ['new','Open something new from the bag'],
+    ['game','Game together: I spy, spot it on the plane, or bingo']
+  ];
+  function pad(n){return (n<10?'0':'')+n}
+  function clock(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+  function tm(v){if(!v)return null;var p=v.split(':');return (+p[0])*60+(+p[1])}
+  function inNap(start,end,napS,napL){
+    if(napS===null)return false;
+    for(var k=-1;k<=2;k++){var a=napS+1440*k,b=a+napL;if(start<b&&end>a)return true}
+    return false;
+  }
+  function run(){
+    var h=parseInt($('hrs').value,10)||0,mi=parseInt($('mins').value,10)||0;
+    var total=Math.max(30,Math.min(1200,h*60+mi));
+    var dep=tm($('dep').value);if(dep===null)dep=600;
+    var blk=$('age').value==='3'?30:40;
+    var scr=$('scr').checked,napS=tm($('nap').value),napL=parseInt($('napl').value,10);
+    var tb=$('plan').tBodies[0];tb.innerHTML='';
+    var rows=[];
+    rows.push([0,30,'Take-off: buckled in, look out of the window, wave goodbye',false]);
+    var t=30,i=0,end=total-30;
+    while(t<end){
+      var len=Math.min(blk,end-t);
+      if(len<15&&rows.length){rows[rows.length-1][1]+=len;t+=len;break}
+      var q=inNap(dep+t,dep+t+len,napS,napL);
+      var txt;
+      if(q){txt='Quiet time: blanket, dim light, soft toy. Try for a sleep'}
+      else{
+        var c=CYCLE[i%CYCLE.length];i++;
+        if(c[0]==='show'&&!scr){c=['quiet','Quiet play: sticker book or play dough in a tub']}
+        txt=c[1];
+      }
+      rows.push([t,t+len,txt,q]);t+=len;
+    }
+    rows.push([Math.max(t,end),total,'Landing: pack away, buckle up, colour the last cloud',false]);
+    rows.forEach(function(r){
+      var tr=document.createElement('tr');if(r[3])tr.className='quiet';
+      var a=document.createElement('td');a.textContent=clock(dep+r[0])+' to '+clock(dep+r[1]);
+      var b=document.createElement('td');b.textContent=r[2];
+      var c=document.createElement('td');c.className='tick';
+      tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
+    });
+    $('summary').textContent=Math.floor(total/60)+' h '+pad(total%60)+' in the air, '+rows.length+' blocks, landing at about '+clock(dep+total)+' on the clock you left by.';
+    var n=Math.ceil(total/60),cl=$('clouds');cl.innerHTML='';
+    for(var k=1;k<=n;k++){var d=document.createElement('div');d.className='cloud';d.textContent=k;cl.appendChild(d)}
+  }
+  ['hrs','mins','dep','age','nap','napl','scr'].forEach(function(k){$(k).addEventListener('input',run);$(k).addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>
