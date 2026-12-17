@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horse cost calculator UK: livery, farrier, feed per month and year | Firstheron</title>
+<meta name="description" content="Free horse cost calculator for UK owners. Type in what you pay for livery, farrier, feed, hay, bedding, insurance, vet jobs and lessons, each at its own frequency. See the cost per week, per month and per year. Plus a farrier and jobs due-date planner.">
+<link rel="canonical" href="https://firstheron.com/horse-costs/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.rows{display:grid;gap:10px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:end}
+.row label{display:block;font-weight:600;font-size:15px}
+.row input,.row select,.cur select,.due input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 10px;border:1px solid #C9CFCA;border-radius:8px;background:#fff}
+.row .yr{font-size:14px;color:var(--soft);text-align:right;padding-bottom:10px}
+.hd{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.out div{background:#F4F6F4;border-radius:10px;padding:12px 14px}
+.out b{display:block;font-family:Bitter,serif;font-size:26px;color:var(--pint);overflow-wrap:anywhere}
+.out span{font-size:14px;color:var(--soft)}
+.cur{max-width:220px}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.due label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.dates{margin-top:14px;font-size:16px;line-height:1.7}
+.rota{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.rota th{background:var(--pint);color:#fff;font-weight:600;padding:8px 4px;text-align:center}
+.rota td{border:1px solid #C9CFCA;text-align:center;padding:10px 2px}
+.rota td:first-child{text-align:left;padding-left:8px}
+.scroll{overflow-x:auto}
+@media (max-width:560px){.out b{font-size:22px}.row{grid-template-columns:1fr 1fr}.row .nm{grid-column:1/-1}.row .yr{text-align:left;padding-bottom:0}}
+</style>
+</head>
+<body>
+<header class="band" style="background-image:linear-gradient(120deg,#14120F 0%,#7A4E1F 100%)">
+  <div class="wrap top">
+    <a class="mark" href="/" aria-label="Firstheron home">First<span>heron</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/quiz/">Quiz</a>
+      <a href="/register/">Register kit</a>
+      <a href="/care/">Care homes</a>
+      <a href="/shop/">Shop</a>
+    </nav>
+  </div>
+  <div class="wrap band-body">
+    <p class="kicker">Horse owners, UK</p>
+    <h1>What does your horse really cost a month?</h1>
+    <p class="lead">Livery weekly, farrier every few weeks, insurance yearly: every bill comes at a different rhythm. Type in what you pay and see it as one number a week, a month and a year.</p>
+    <a class="btn" href="#calc">Open the calculator</a>
+  </div>
+</header>
+<main>
+  <section class="wrap" id="calc">
+    <div class="narrow">
+      <h2>Cost calculator</h2>
+      <p class="muted">Use your own bills. Leave a line empty if it does not apply. Nothing you type leaves this page.</p>
+    </div>
+    <div class="sheet">
+      <div class="cur"><label class="hd" for="cur">Currency</label><select id="cur"><option value="£">£ pounds</option><option value="€">€ euros</option></select></div>
+      <div class="rows" id="rows"></div>
+      <div class="out" aria-live="polite">
+        <div><b id="wk">-</b><span>per week</span></div>
+        <div><b id="mo">-</b><span>per month</span></div>
+        <div><b id="yr">-</b><span>per year</span></div>
+        <div><b id="top">-</b><span>biggest cost</span></div>
+      </div>
+      <p class="sub" style="margin-top:14px">Sums only: a month is a year divided by 12, a week a year divided by 52. Not financial or veterinary advice.</p>
+    </div>
+  </section>
+  <section class="wrap" id="due">
+    <div class="narrow">
+      <h2>Farrier and jobs due dates</h2>
+      <p class="muted">Enter the last date and the gap your farrier, vet or dentist gave you. You get the next six dates.</p>
+    </div>
+    <div class="sheet">
+      <div class="due">
+        <div><label for="job">Job</label><input id="job" type="text" value="Farrier"></div>
+        <div><label for="last">Last done</label><input id="last" type="date"></div>
+        <div><label for="gap">Every (weeks)</label><input id="gap" type="number" inputmode="numeric" min="1" placeholder="your farrier's gap"></div>
+      </div>
+      <div class="dates" id="dates" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>Free yearly cost sheet</h2>
+      <p class="muted">Print this and fill a column as the bills come in.</p>
+    </div>
+    <div class="sheet scroll">
+      <h3>Horse costs, year ______</h3>
+      <p class="sub">Horse ____________ &nbsp; Yard ____________</p>
+      <table class="rota">
+        <tr><th>Item</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr>
+        <tr><td>Livery</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Farrier</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Feed and hay</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Bedding</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Vet and dentist</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Insurance</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Lessons</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Other</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="narrow">
+      <h2>Every record for your horse in one book</h2>
+      <p class="muted">The Horse Care Record Book (UK edition) keeps the costs next to everything else the yard, vet or a new owner will ask for.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Farrier, worming, FEC</h3><p>Dates, what was done and what is next, in one place.</p></div>
+      <div class="card"><h3>Vaccinations, teeth, vet</h3><p>Visit records and a one-page summary for the vet or a new yard.</p></div>
+      <div class="card"><h3>12-month cost sheet</h3><p>Every bill by month, with the year total.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn dark" href="https://www.etsy.com/listing/4636634071" rel="noopener">Get the 22-page record book on Etsy, €12</a></p>
+  </section>
+  <section class="wrap"><div class="narrow">
+    <h2>Questions</h2>
+    <details><summary>Why are there no typical prices filled in?</summary><p>Because livery, feed and farrier prices change a lot by region and by yard. Your own bills give the only number that matters.</p></details>
+    <details><summary>How is "every 6 weeks" turned into a month?</summary><p>52 weeks a year divided by the gap gives visits a year, times the price, divided by 12.</p></details>
+    <details><summary>Can I use it for free?</summary><p>Yes. Please don't resell the cost sheet.</p></details>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Firstheron is a brand of Nysa Ventures Sàrl, Chemin des Courbes 42, 1247 Anières, Switzerland. Company number CHE-326.785.344.</p>
+    <p>Made with AI help and checked by us. A calculator and record only, not financial or veterinary advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var items=[['Livery','w'],['Farrier','n'],['Hard feed','m'],['Hay or haylage','m'],['Bedding','m'],['Insurance','y'],['Worming and worm counts','y'],['Vaccinations','y'],['Dentist','y'],['Lessons or training','w'],['Saddler and tack','y'],['Other','m']];
+  var per={w:'a week',m:'a month',y:'a year',n:'every N weeks'};
+  var box=$('rows');
+  items.forEach(function(it,i){
+    var r=document.createElement('div');r.className='row';
+    var opts=['w','m','y','n'].map(function(k){return '<option value="'+k+'"'+(k===it[1]?' selected':'')+'>'+per[k]+'</option>'}).join('');
+    r.innerHTML='<div class="nm"><label for="a'+i+'">'+it[0]+'</label></div>'+
+      '<div><span class="hd">Amount</span><input id="a'+i+'" type="number" inputmode="decimal" min="0" step="0.01"></div>'+
+      '<div><span class="hd">How often</span><select id="f'+i+'">'+opts+'</select><input id="n'+i+'" type="number" inputmode="numeric" min="1" placeholder="weeks" style="margin-top:6px;display:'+(it[1]==='n'?'block':'none')+'"></div>';
+    box.appendChild(r);
+  });
+  function yearOf(i){
+    var a=parseFloat($('a'+i).value);if(!(a>0))return 0;
+    var f=$('f'+i).value;
+    if(f==='w')return a*52; if(f==='m')return a*12; if(f==='y')return a;
+    var n=parseFloat($('n'+i).value);return n>0?a*52/n:0;
+  }
+  function money(x,d){d=d===undefined?2:d;return $('cur').value+x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
+  function run(){
+    var tot=0,best=-1,bi=-1;
+    items.forEach(function(it,i){
+      $('n'+i).style.display=$('f'+i).value==='n'?'block':'none';
+      var y=yearOf(i);tot+=y;if(y>best&&y>0){best=y;bi=i}
+    });
+    if(tot>0){$('wk').textContent=money(tot/52);$('mo').textContent=money(tot/12);$('yr').textContent=money(tot,0);
+      $('top').textContent=items[bi][0]+' '+Math.round(best/tot*100)+'%';}
+    else{['wk','mo','yr','top'].forEach(function(k){$(k).textContent='-'})}
+  }
+  box.addEventListener('input',run);box.addEventListener('change',run);$('cur').addEventListener('change',run);
+  function due(){
+    var d=$('last').value,g=parseInt($('gap').value,10),out=$('dates');
+    if(!d||!(g>0)){out.textContent='';return}
+    var base=new Date(d+'T12:00:00'),list=[];
+    for(var k=1;k<=6;k++){var x=new Date(base.getTime()+k*g*7*864e5);
+      list.push(x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}
+    var name=$('job').value.trim()||'Job';
+    out.innerHTML='<b>'+name.replace(/[<>&]/g,'')+' next due:</b><br>'+list.join('<br>');
+  }
+  ['last','gap','job'].forEach(function(k){$(k).addEventListener('input',due)});
+})();
+</script>
+</body>
+</html>
