@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Co-parenting schedule calendar maker: free | Firstheron</title>
+<meta name="description" content="Free co-parenting calendar maker. Pick a pattern (week on week off, 2-2-3, 2-2-5-5, 3-4-4-3, every other weekend), a start date and both homes: see a printable 12-month calendar and the nights at each home.">
+<link rel="canonical" href="https://firstheron.com/two-homes/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:10px}
+.calc label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.calc input,.calc select{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border:1px solid #C9CFCA;border-radius:8px;background:#fff}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.out div{background:#F4F6F4;border-radius:10px;padding:12px 14px}
+.out b{display:block;font-family:Bitter,serif;font-size:26px;color:var(--pint)}
+.out span{font-size:14px;color:var(--soft)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+.mon h4{margin:0 0 6px;font-family:Bitter,serif;font-size:17px}
+.mon table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.mon th{font-weight:600;color:var(--soft);padding:3px 0;text-align:center}
+.mon td{text-align:center;padding:5px 0;border:1px solid #fff;line-height:1.15}
+.mon td i{display:block;font-style:normal;font-size:10px;font-weight:600}
+.hA{background:#CFE8E6}.hB{background:#F6DDC8}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key em{display:inline-block;width:18px;height:18px;border-radius:4px}
+.pat{font-family:Bitter,serif;letter-spacing:2px;font-size:15px;margin-top:8px;word-break:break-all}
+@media print{header,footer,.noprint{display:none!important}.sheet{box-shadow:none}.hA,.hB{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="band" style="background-image:linear-gradient(120deg,#14120F 0%,#1F7A78 100%)">
+  <div class="wrap top">
+    <a class="mark" href="/" aria-label="Firstheron home">First<span>heron</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/quiz/">Quiz</a>
+      <a href="/register/">Register kit</a>
+      <a href="/care/">Care homes</a>
+      <a href="/shop/">Shop</a>
+    </nav>
+  </div>
+  <div class="wrap band-body">
+    <p class="kicker">Two homes</p>
+    <h1>Co-parenting calendar: the whole year, printed in a minute.</h1>
+    <p class="lead">Pick the pattern you already agreed, the day it starts and the names of both homes. You get a 12-month calendar to print and the number of nights at each home.</p>
+    <a class="btn" href="#calc">Make the calendar</a>
+  </div>
+</header>
+<main>
+  <section class="wrap" id="calc">
+    <div class="narrow noprint">
+      <h2>Calendar maker</h2>
+      <p class="muted">Each square is a night: the home the child sleeps at. Nothing you type leaves this page.</p>
+    </div>
+    <div class="sheet">
+      <div class="calc noprint">
+        <div><label for="pat">Pattern</label>
+          <select id="pat">
+            <option value="wk">Week on, week off</option>
+            <option value="223">2-2-3</option>
+            <option value="2255">2-2-5-5</option>
+            <option value="3443">3-4-4-3</option>
+            <option value="eow">Every other weekend (Fri and Sat nights)</option>
+            <option value="eowx">Every other weekend plus one midweek night</option>
+          </select></div>
+        <div><label for="start">First day of the pattern</label><input id="start" type="date"></div>
+        <div><label for="na">Home starting the pattern</label><input id="na" type="text" maxlength="20" value="Mum's"></div>
+        <div><label for="nb">Other home</label><input id="nb" type="text" maxlength="20" value="Dad's"></div>
+      </div>
+      <p class="sub noprint" id="note" style="margin-top:10px"></p>
+      <div class="out" aria-live="polite">
+        <div><b id="ca">-</b><span id="la">nights in 12 months</span></div>
+        <div><b id="cb">-</b><span id="lb">nights in 12 months</span></div>
+        <div><b id="sw">-</b><span>handovers in 12 months</span></div>
+      </div>
+      <div class="key"><span><em class="hA"></em><b id="ka">Mum's</b></span><span><em class="hB"></em><b id="kb">Dad's</b></span></div>
+      <p class="pat" id="cyc"></p>
+      <div class="months" id="months"></div>
+      <p class="noprint" style="margin-top:18px"><button class="btn dark" type="button" onclick="window.print()">Print the calendar</button></p>
+      <p class="sub" style="margin-top:14px">A calendar tool only, not legal advice. It shows the pattern you enter; your own agreement or court order decides holidays, Christmas and changes.</p>
+    </div>
+  </section>
+  <section class="wrap noprint">
+    <div class="narrow">
+      <h2>A calendar your child can read</h2>
+      <p class="muted">The full "My two homes" calendar is made for children aged 4 to 9: pictures instead of numbers, so they can see for themselves where they sleep tonight and when they switch.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>2027 month pages</h3><p>Monday-first months to colour in, one home per colour, with set rotas to copy.</p></div>
+      <div class="card"><h3>My week</h3><p>A simple week strip for the fridge, plus a countdown to the next switch.</p></div>
+      <div class="card"><h3>Bag list</h3><p>A tick list of what travels between homes, so the favourite toy isn't left behind.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn dark" href="https://www.etsy.com/listing/4636636156" rel="noopener">Get the children's calendar on Etsy, €6</a></p>
+  </section>
+  <section class="wrap noprint"><div class="narrow">
+    <h2>Questions</h2>
+    <details><summary>What do the patterns mean?</summary><p>Week on, week off: 7 nights at each home. 2-2-3: 2 nights, 2 nights, 3 nights, then the order flips the next week. 2-2-5-5: 2 and 2 midweek, then 5 and 5 across the weekends. 3-4-4-3: 3 nights, 4 nights, then 4 and 3. Every other weekend: Friday and Saturday nights at the other home every second week; the plus version adds one Wednesday night every week.</p></details>
+    <details><summary>Why does the weekend pattern move my start date?</summary><p>Weekend patterns are tied to the days of the week, so the calendar starts on the Monday of the week you pick, with that week's weekend at the other home.</p></details>
+    <details><summary>Can it show holidays or Christmas?</summary><p>No. Holidays follow your own agreement. Print the calendar and write them on, or use the Christmas page in the full calendar.</p></details>
+    <details><summary>Can I use it for free?</summary><p>Yes. Please don't resell it.</p></details>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Firstheron is a brand of Nysa Ventures Sàrl, Chemin des Courbes 42, 1247 Anières, Switzerland. Company number CHE-326.785.344.</p>
+    <p>Made with AI help and checked by us. A calendar tool only, not legal advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P={
+    wk:{c:'AAAAAAABBBBBBB',w:false},
+    '223':{c:'AABBAAABBAABBB',w:false},
+    '2255':{c:'AABBAAAAABBBBB',w:false},
+    '3443':{c:'AAABBBBAAAABBB',w:false},
+    eow:{c:'AAAABBAAAAAAAA',w:true},
+    eowx:{c:'AAAABBAAABAAAA',w:true}
+  };
+  var t=new Date();t.setHours(12,0,0,0);
+  $('start').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function day(d){var x=new Date(d);x.setHours(12,0,0,0);return x}
+  function run(){
+    var p=P[$('pat').value],v=$('start').value;if(!v)return;
+    var s=v.split('-');var st=new Date(+s[0],+s[1]-1,+s[2],12);
+    var note='';
+    if(p.w){var dw=(st.getDay()+6)%7;if(dw){st=new Date(st.getFullYear(),st.getMonth(),st.getDate()-dw,12);}
+      note='Starts Monday '+st.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';}
+    $('note').textContent=note;
+    var na=$('na').value.trim()||'Home A',nb=$('nb').value.trim()||'Home B';
+    $('ka').textContent=na;$('kb').textContent=nb;
+    $('la').textContent='nights at '+na+' in 12 months';$('lb').textContent='nights at '+nb+' in 12 months';
+    var ia=na.charAt(0).toUpperCase(),ib=nb.charAt(0).toUpperCase();if(ia===ib){ia='A';ib='B'}
+    function who(d){var n=Math.round((day(d)-st)/864e5);if(n<0)return null;return p.c.charAt(n%p.c.length)}
+    var end=new Date(st.getFullYear()+1,st.getMonth(),st.getDate(),12);
+    var a=0,b=0,sw=0,prev=null;
+    for(var d=new Date(st);d<end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12)){
+      var h=who(d);if(h==='A')a++;else b++;if(prev&&h!==prev)sw++;prev=h;}
+    var tot=a+b;
+    $('ca').textContent=a+' ('+Math.round(a/tot*100)+'%)';$('cb').textContent=b+' ('+Math.round(b/tot*100)+'%)';$('sw').textContent=sw;
+    var dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    $('cyc').textContent='Repeats every 14 nights, starting Mon to Sun: '+[0,1].map(function(k){return p.c.substr(k*7,7).replace(/A/g,ia).replace(/B/g,ib)}).join(' | ');
+    if(!p.w)$('cyc').textContent='Repeats every 14 nights from the first day: '+p.c.substr(0,7).replace(/A/g,ia).replace(/B/g,ib)+' | '+p.c.substr(7,7).replace(/A/g,ia).replace(/B/g,ib);
+    var html='';
+    for(var m=0;m<12;m++){
+      var y=st.getFullYear(),mo=st.getMonth()+m;var first=new Date(y,mo,1,12);
+      var dim=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+      var off=(first.getDay()+6)%7;
+      html+='<div class="mon"><h4>'+MN[first.getMonth()]+' '+first.getFullYear()+'</h4><table><tr>'+dn.map(function(x){return'<th>'+x.charAt(0)+'</th>'}).join('')+'</tr><tr>';
+      for(var i=0;i<off;i++)html+='<td></td>';
+      for(var dd=1;dd<=dim;dd++){
+        var cd=new Date(first.getFullYear(),first.getMonth(),dd,12);var h2=who(cd);
+        var cls=h2==='A'?'hA':h2==='B'?'hB':'';var lab=h2==='A'?ia:h2==='B'?ib:'';
+        html+='<td class="'+cls+'">'+dd+'<i>'+esc(lab)+'</i></td>';
+        if((off+dd)%7===0&&dd<dim)html+='</tr><tr>';
+      }
+      var rem=(7-(off+dim)%7)%7;for(i=0;i<rem;i++)html+='<td></td>';
+      html+='</tr></table></div>';
+    }
+    $('months').innerHTML=html;
+  }
+  ['pat','start','na','nb'].forEach(function(k){$(k).addEventListener('input',run);$(k).addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>
